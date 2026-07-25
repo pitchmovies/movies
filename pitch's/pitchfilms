@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PitchMovies</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Poppins',sans-serif;
+}
+
+body{
+background:#000;
+color:white;
+}
+
+header{
+background:#111;
+display:flex;
+justify-content:space-between;
+align-items:center;
+padding:20px 7%;
+position:sticky;
+top:0;
+z-index:1000;
+border-bottom:2px solid gold;
+}
+
+.logo{
+font-size:32px;
+font-weight:bold;
+color:gold;
+}
+
+.logo span{
+color:white;
+}
+
+nav ul{
+display:flex;
+list-style:none;
+gap:25px;
+}
+
+nav ul li a{
+text-decoration:none;
+color:white;
+font-weight:600;
+transition:.3s;
+}
+
+nav ul li a:hover{
+color:gold;
+}
+
+.search{
+display:flex;
+align-items:center;
+gap:10px;
+}
+
+.search input{
+padding:10px;
+width:250px;
+border:none;
+outline:none;
+border-radius:30px;
+}
+
+.search button{
+padding:10px 20px;
+background:gold;
+border:none;
+font-weight:bold;
+cursor:pointer;
+border-radius:30px;
+}
+
+.banner{
+height:500px;
+background:url("https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?auto=format&fit=crop&w=1400&q=80");
+background-size:cover;
+background-position:center;
+display:flex;
+align-items:center;
+padding:60px;
+}
+
+.banner-content{
+background:rgba(0,0,0,.75);
+padding:40px;
+max-width:550px;
+border-left:5px solid gold;
+}
+
+.banner h1{
+font-size:50px;
+color:gold;
+}
+
+.banner p{
+margin:20px 0;
+line-height:1.7;
+}
+
+.banner button{
+padding:15px 35px;
+background:gold;
+font-size:17px;
+font-weight:bold;
+border:none;
+cursor:pointer;
+border-radius:30px;
+}
+
+section{
+padding:50px 7%;
+}
+
+.section-title{
+font-size:30px;
+margin-bottom:30px;
+color:gold;
+}
+
+.movies{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
+gap:25px;
+}
+
+.movie{
+background:#111;
+border-radius:15px;
+overflow:hidden;
+transition:.3s;
+}
+
+.movie:hover{
+transform:translateY(-8px);
+}
+
+.movie img{
+width:100%;
+height:300px;
+object-fit:cover;
+}
+
+.movie-info{
+padding:15px;
+}
+
+.movie-info h3{
+margin-bottom:8px;
+}
+
+.movie-info p{
+font-size:14px;
+color:#ccc;
+margin-bottom:10px;
+}
+
+.rating{
+color:gold;
+font-weight:bold;
+}
+
+.watch{
+display:inline-block;
+margin-top:10px;
+padding:10px 20px;
+background:gold;
+text-decoration:none;
+color:black;
+font-weight:bold;
+border-radius:30px;
+}
+
+.categories{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(150px,1fr));
+gap:20px;
+}
+
+.cat{
+background:#111;
+padding:25px;
+text-align:center;
+border:2px solid gold;
+border-radius:10px;
+font-weight:bold;
+cursor:pointer;
+transition:.3s;
+}
+
+.cat:hover{
+background:gold;
+color:black;
+}
+
+footer{
+background:#111;
+padding:40px;
+text-align:center;
+margin-top:40px;
+border-top:2px solid gold;
+}
+
+footer h2{
+color:gold;
+margin-bottom:20px;
+}
+
+footer a{
+text-decoration:none;
+color:white;
+margin:0 15px;
+}
+
+footer a:hover{
+color:gold;
+}
+
+@media(max-width:900px){
+
+header{
+flex-direction:column;
+gap:20px;
+}
+
+nav ul{
+flex-wrap:wrap;
+justify-content:center;
+}
+
+.banner{
+height:auto;
+padding:30px;
+}
+
+.banner h1{
+font-size:35px;
+}
+
+.search input{
+width:180px;
+}
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<header>
+
+<div class="logo">
+🎬 Pitch<span>Movies</span>
+</div>
+
+<nav>
+<ul>
+<li><a href="#">Home</a></li>
+<li><a href="#">Movies</a></li>
+<li><a href="#">Series</a></li>
+<li><a href="#">Anime</a></li>
+<li><a href="#">Categories</a></li>
+</ul>
+</nav>
+
+<div class="search">
+<input type="text" placeholder="Search movies, actor, genre, year">
+<button>Search</button>
+</div>
+
+</header>
+
+<div class="banner">
+
+<div class="banner-content">
+
+<h1>Welcome to PitchMovies</h1>
+
+<p>
+Watch the latest action, comedy, horror, romance,
+anime, thriller, sci-fi and adventure movies in one place.
+</p>
+
+<button>Watch Now</button>
+
+</div>
+
+</div>
+
+<section>
+
+<h2 class="section-title">
+🔥 Trending Movies
+</h2>
+
+<div class="movies">
+
+<div class="movie">
+<img src="https://picsum.photos/300/450?1">
+<div class="movie-info">
+<h3>Avatar 2</h3>
+<p>2022 • Sci-Fi • 3h 12m</p>
+<div class="rating">⭐ IMDb 7.8</div>
+<a href="#" class="watch">Watch</a>
+</div>
+</div>
+
+<div class="movie">
+<img src="https://picsum.photos/300/450?2">
+<div class="movie-info">
+<h3>John Wick 4</h3>
+<p>2023 • Action • 2h 49m</p>
+<div class="rating">⭐ IMDb 8.0</div>
+<a href="#" class="watch">Watch</a>
+</div>
+</div>
+
+<div class="movie">
+<img src="https://picsum.photos/300/450?3">
+<div class="movie-info">
+<h3>Dune Part Two</h3>
+<p>2024 • Adventure</p>
+<div class="rating">⭐ IMDb 8.5</div>
+<a href="#" class="watch">Watch</a>
+</div>
+</div>
+
+<div class="movie">
+<img src="https://picsum.photos/300/450?4">
+<div class="movie-info">
+<h3>Deadpool</h3>
+<p>Action • Comedy</p>
+<div class="rating">⭐ IMDb 8.1</div>
+<a href="#" class="watch">Watch</a>
+</div>
+</div>
+
+</div>
+
+</section>
+
+<section>
+
+<h2 class="section-title">
+🆕 Latest Movies
+</h2>
+
+<div class="movies">
+
+<div class="movie">
+<img src="https://picsum.photos/300/450?5">
+<div class="movie-info">
+<h3>Movie Title</h3>
+<p>2026 • Drama</p>
+<div class="rating">⭐ IMDb 7.5</div>
+<a href="#" class="watch">Watch</a>
+</div>
+</div>
+
+<div class="movie">
+<img src="https://picsum.photos/300/450?6">
+<div class="movie-info">
+<h3>Movie Title</h3>
+<p>2026 • Horror</p>
+<div class="rating">⭐ IMDb 8.0</div>
+<a href="#" class="watch">Watch</a>
+</div>
+</div>
+
+<div class="movie">
+<img src="https://picsum.photos/300/450?7">
+<div class="movie-info">
+<h3>Movie Title</h3>
+<p>2026 • Romance</p>
+<div class="rating">⭐ IMDb 7.7</div>
+<a href="#" class="watch">Watch</a>
+</div>
+</div>
+
+<div class="movie">
+<img src="https://picsum.photos/300/450?8">
+<div class="movie-info">
+<h3>Movie Title</h3>
+<p>2026 • Animation</p>
+<div class="rating">⭐ IMDb 8.3</div>
+<a href="#" class="watch">Watch</a>
+</div>
+</div>
+
+</div>
+
+</section>
+
+<section>
+
+<h2 class="section-title">
+🎭 Movie Categories
+</h2>
+
+<div class="categories">
+
+<div class="cat">Action</div>
+<div class="cat">Comedy</div>
+<div class="cat">Horror</div>
+<div class="cat">Romance</div>
+<div class="cat">Adventure</div>
+<div class="cat">Animation</div>
+<div class="cat">Sci-Fi</div>
+<div class="cat">Thriller</div>
+<div class="cat">Drama</div>
+
+</div>
+
+</section>
+
+<footer>
+
+<h2>PitchMovies</h2>
+
+<p>
+Your favorite place for movies and series.
+</p>
+
+<br>
+
+<a href="https://instagram.com/heis_.pitie" target="_blank">Instagram</a>
+
+|
+
+<a href="#">Telegram</a>
+
+<br><br>
+
+<p>
+© 2026 PitchMovies. All Rights Reserved.
+</p>
+
+</footer>
+
+</body>
+</html>
+
